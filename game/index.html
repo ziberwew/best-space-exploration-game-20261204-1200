@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STELLAR DRIFT — Grand Survey of the Vela Reach. 12 systems, 36 planets, 9 ship upgrades, 6 deadline contracts, 5 climates. Survey 24 target worlds.">
+<link rel="icon" href="data:,">
+<title>STELLAR DRIFT — 12-System Grand Survey</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b16;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(1060px, 94vw); max-height: 88vh; overflow: auto;
+    background: rgba(9, 16, 32, 0.96); border: 1px solid #2a4a6b; border-radius: 10px;
+    color: #dfe9f5; padding: 22px 26px; display: none; z-index: 10;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6); }
+  .panel.open { display: block; }
+  .panel h2 { margin: 0 0 4px; color: #6ee7ff; font-size: 22px; letter-spacing: 0.04em; }
+  .panel h3 { color: #ffb454; margin: 14px 0 8px; font-size: 14px; letter-spacing: 0.08em; }
+  .panel h4 { color: #8fa8c4; margin: 10px 0 4px; font-size: 12px; letter-spacing: 0.08em; }
+  .panel .sub { color: #8fa8c4; margin: 0 0 10px; font-size: 13px; }
+  .panel .dim { color: #8fa8c4; font-size: 13px; }
+  .panel button { background: #12324e; color: #dfe9f5; border: 1px solid #2a4a6b;
+    border-radius: 6px; padding: 7px 12px; font-size: 13px; cursor: pointer; margin: 2px; }
+  .panel button:hover:not(:disabled) { background: #1b4a70; border-color: #6ee7ff; }
+  .panel button:disabled { opacity: 0.4; cursor: default; }
+  .panel button em { font-style: normal; }
+  .st-grid { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 18px; }
+  .st-col { border-left: 1px solid #1d3550; padding-left: 14px; }
+  .st-col:first-child { border-left: none; padding-left: 0; }
+  .up-row { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid #16283e; }
+  .up-row div b { display: block; font-size: 13px; }
+  .up-row div span { font-size: 12px; color: #8fa8c4; display: block; }
+  .up-row em { color: #7dff9e; font-size: 12px; font-style: normal; }
+  .up-row em.bad { color: #ff6b6b; }
+  .up-row.failed { opacity: 0.6; }
+  .up-row.failed div b { text-decoration: line-through; }
+  .up-row.owned { opacity: 0.75; }
+  .up-row.next { background: rgba(110, 231, 255, 0.06); }
+  .help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .help-grid h3 { margin: 0 0 4px; }
+  .help-grid p { margin: 0; font-size: 13px; color: #c4d4e8; line-height: 1.45; }
+  .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .res-grid div { background: #0e1c30; border: 1px solid #2a4a6b; border-radius: 8px; padding: 12px; text-align: center; }
+  .res-grid span { display: block; font-size: 11px; color: #8fa8c4; letter-spacing: 0.08em; }
+  .res-grid b { font-size: 20px; color: #ffb454; }
+  #toast { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
+    background: rgba(9, 16, 32, 0.95); border: 1px solid #ffb454; color: #ffd166;
+    padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 20; max-width: 90vw; text-align: center; }
+  #toast.show { opacity: 1; }
+  #brand { position: fixed; left: 14px; bottom: 8px; color: #5f7ba0; font-size: 11px; z-index: 5; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Stellar Drift: pilot the survey ship SSV Wayfinder across 12 star systems, scan planets, mine ore, trade and upgrade"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="station-panel" class="panel" role="dialog" aria-label="Station"></div>
+<div id="codex-panel" class="panel" role="dialog" aria-label="Codex of discoveries"></div>
+<div id="help-panel" class="panel" role="dialog" aria-label="How to play"></div>
+<div id="results-panel" class="panel" role="dialog" aria-label="Grand Survey results"></div>
+<div id="toast" role="status"></div>
+<div id="brand">STELLAR DRIFT · GRAND SURVEY OF THE VELA REACH · 12 SYSTEMS · 36 PLANETS · 9 UPGRADES · 6 CONTRACTS · 5 CLIMATES</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
